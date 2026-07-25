@@ -8,6 +8,7 @@ let nextId = 1
 
 function App() {
   const [todos, setTodos] = useState<Todo[]>([])
+  const [searchQuery, setSearchQuery] = useState('')
 
   function addTodo(text: string) {
     setTodos((prev) => [...prev, { id: nextId++, text, completed: false }])
@@ -23,11 +24,24 @@ function App() {
     setTodos((prev) => prev.filter((t) => t.id !== id))
   }
 
+  const filteredTodos = searchQuery.trim() === ''
+    ? todos
+    : todos.filter((t) =>
+        t.text.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+
   return (
     <div className="todo-app">
       <h1>Todo List</h1>
       <TodoInput onAdd={addTodo} />
-      <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
+      <input
+        className="search-input"
+        type="text"
+        placeholder="Search todos..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+      />
+      <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} />
     </div>
   )
 }

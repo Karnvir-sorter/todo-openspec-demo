@@ -44,6 +44,23 @@
   opacity: 0.9;
 }
 
+.search-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 24px;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
 .todo-list {
   list-style: none;
   padding: 0;

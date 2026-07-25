@@ -14,6 +14,10 @@ function getAddButton() {
   return screen.getByRole('button', { name: 'Add' })
 }
 
+function getSearchInput() {
+  return screen.getByPlaceholderText('Search todos...')
+}
+
 function getEmptyMessage() {
   return screen.getByText('No todos yet. Add one above!')
 }
@@ -75,4 +79,33 @@ it('adds multiple todos', async () => {
   expect(screen.getByText('First')).toBeInTheDocument()
   expect(screen.getByText('Second')).toBeInTheDocument()
   expect(screen.getByText('Third')).toBeInTheDocument()
+})
+
+it('filters todos when typing in search', async () => {
+  await userEvent.type(getInput(), 'Buy Apples')
+  await userEvent.click(getAddButton())
+  await userEvent.type(getInput(), 'Clean Room')
+  await userEvent.click(getAddButton())
+  await userEvent.type(getInput(), 'Buy Bananas')
+  await userEvent.click(getAddButton())
+
+  await userEvent.type(getSearchInput(), 'Buy')
+
+  expect(screen.getByText('Buy Apples')).toBeInTheDocument()
+  expect(screen.getByText('Buy Bananas')).toBeInTheDocument()
+  expect(screen.queryByText('Clean Room')).not.toBeInTheDocument()
+})
+
+it('search is case insensitive', async () => {
+  await userEvent.type(getInput(), 'Clean Room')
+  await userEvent.click(getAddButton())
+
+  await userEvent.type(getSearchInput(), 'clean')
+
+  expect(screen.getByText('Clean Room')).toBeInTheDocument()
+
+  await userEvent.clear(getSearchInput())
+  await userEvent.type(getSearchInput(), 'ROOM')
+
+  expect(screen.getByText('Clean Room')).toBeInTheDocument()
 })
