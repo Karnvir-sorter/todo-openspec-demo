@@ -1,0 +1,78 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import App from './App'
+
+beforeEach(() => {
+  render(<App />)
+})
+
+function getInput() {
+  return screen.getByPlaceholderText('What needs to be done?')
+}
+
+function getAddButton() {
+  return screen.getByRole('button', { name: 'Add' })
+}
+
+function getEmptyMessage() {
+  return screen.getByText('No todos yet. Add one above!')
+}
+
+it('shows the empty state initially', () => {
+  expect(getEmptyMessage()).toBeInTheDocument()
+})
+
+it('adds a todo when text is entered and Add is clicked', async () => {
+  await userEvent.type(getInput(), 'Buy milk')
+  await userEvent.click(getAddButton())
+
+  expect(screen.getByText('Buy milk')).toBeInTheDocument()
+  expect(getInput()).toHaveValue('')
+})
+
+it('does not add an empty todo', async () => {
+  await userEvent.click(getAddButton())
+
+  expect(getEmptyMessage()).toBeInTheDocument()
+})
+
+it('toggles completion when Complete is clicked', async () => {
+  await userEvent.type(getInput(), 'Learn React')
+  await userEvent.click(getAddButton())
+
+  const completeBtn = screen.getByRole('button', { name: 'Complete' })
+  await userEvent.click(completeBtn)
+
+  expect(screen.getByText('Learn React').closest('li')).toHaveClass('completed')
+
+  const undoBtn = screen.getByRole('button', { name: 'Undo' })
+  await userEvent.click(undoBtn)
+
+  expect(screen.getByText('Learn React').closest('li')).not.toHaveClass('completed')
+})
+
+it('deletes a todo when Delete is clicked', async () => {
+  await userEvent.type(getInput(), 'Delete me')
+  await userEvent.click(getAddButton())
+
+  expect(screen.getByText('Delete me')).toBeInTheDocument()
+
+  const deleteBtn = screen.getByRole('button', { name: 'Delete' })
+  await userEvent.click(deleteBtn)
+
+  expect(screen.queryByText('Delete me')).not.toBeInTheDocument()
+  expect(getEmptyMessage()).toBeInTheDocument()
+})
+
+it('adds multiple todos', async () => {
+  await userEvent.type(getInput(), 'First')
+  await userEvent.click(getAddButton())
+  await userEvent.type(getInput(), 'Second')
+  await userEvent.click(getAddButton())
+  await userEvent.type(getInput(), 'Third')
+  await userEvent.click(getAddButton())
+
+  expect(screen.getByText('First')).toBeInTheDocument()
+  expect(screen.getByText('Second')).toBeInTheDocument()
+  expect(screen.getByText('Third')).toBeInTheDocument()
+})
