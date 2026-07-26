@@ -5,8 +5,31 @@
   text-align: left;
 }
 
-.todo-app h1 {
+.todo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.todo-header h1 {
   text-align: center;
+  margin: 0;
+}
+
+.dark-mode-toggle {
+  padding: 6px 12px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.dark-mode-toggle:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .todo-input {

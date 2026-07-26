@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { Todo } from './types'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
@@ -9,6 +9,16 @@ let nextId = 1
 function App() {
   const [todos, setTodos] = useState<Todo[]>([])
   const [searchQuery, setSearchQuery] = useState('')
+  const [isDarkMode, setIsDarkMode] = useState(false)
+  const [todoInputValue, setTodoInputValue] = useState('')
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
+  }, [isDarkMode])
 
   function addTodo(text: string) {
     setTodos((prev) => [...prev, { id: nextId++, text, completed: false }])
@@ -24,6 +34,8 @@ function App() {
     setTodos((prev) => prev.filter((t) => t.id !== id))
   }
 
+  const isCreatingTodo = todoInputValue.trim() !== ''
+
   const filteredTodos = searchQuery.trim() === ''
     ? todos
     : todos.filter((t) =>
@@ -32,8 +44,18 @@ function App() {
 
   return (
     <div className="todo-app">
-      <h1>Todo List</h1>
-      <TodoInput onAdd={addTodo} />
+      <div className="todo-header">
+        <h1>Todo List</h1>
+        <button
+          type="button"
+          className="dark-mode-toggle"
+          disabled={isCreatingTodo}
+          onClick={() => setIsDarkMode((prev) => !prev)}
+        >
+          {isDarkMode ? '☀️ Light' : '🌙 Dark'}
+        </button>
+      </div>
+      <TodoInput value={todoInputValue} onValueChange={setTodoInputValue} onAdd={addTodo} />
       <input
         className="search-input"
         type="text"

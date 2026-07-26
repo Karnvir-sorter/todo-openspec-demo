@@ -1,17 +1,17 @@
-import { useState, type KeyboardEvent } from 'react'
+import { type KeyboardEvent } from 'react'
 
 interface TodoInputProps {
+  value: string
+  onValueChange: (value: string) => void
   onAdd: (text: string) => void
 }
 
-export default function TodoInput({ onAdd }: TodoInputProps) {
-  const [value, setValue] = useState('')
-
+export default function TodoInput({ value, onValueChange, onAdd }: TodoInputProps) {
   function handleAdd() {
     const trimmed = value.trim()
     if (trimmed === '') return
     onAdd(trimmed)
-    setValue('')
+    onValueChange('')
   }
 
   function handleKeyDown(e: KeyboardEvent) {
@@ -23,7 +23,7 @@ export default function TodoInput({ onAdd }: TodoInputProps) {
       <input
         type="text"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={(e) => onValueChange(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder="What needs to be done?"
       />

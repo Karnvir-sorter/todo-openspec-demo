@@ -109,3 +109,28 @@ it('search is case insensitive', async () => {
 
   expect(screen.getByText('Clean Room')).toBeInTheDocument()
 })
+
+function getDarkModeToggle() {
+  return screen.getByRole('button', { name: /🌙|☀️/ })
+}
+
+it('toggles dark mode when not creating a todo', async () => {
+  expect(document.documentElement.classList.contains('dark')).toBe(false)
+
+  await userEvent.click(getDarkModeToggle())
+
+  expect(document.documentElement.classList.contains('dark')).toBe(true)
+
+  await userEvent.click(getDarkModeToggle())
+
+  expect(document.documentElement.classList.contains('dark')).toBe(false)
+})
+
+it('does not toggle dark mode when creating a todo', async () => {
+  await userEvent.type(getInput(), 'something')
+
+  await userEvent.click(getDarkModeToggle())
+
+  expect(document.documentElement.classList.contains('dark')).toBe(false)
+  expect(getDarkModeToggle()).toBeDisabled()
+})
