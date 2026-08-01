@@ -5,9 +5,15 @@ interface TodoListProps {
   todos: Todo[]
   onToggle: (id: number) => void
   onDelete: (id: number) => void
+  onDueDateChange: (id: number, dueDate: string) => void
 }
 
-export default function TodoList({ todos, onToggle, onDelete }: TodoListProps) {
+export default function TodoList({
+  todos,
+  onToggle,
+  onDelete,
+  onDueDateChange,
+}: TodoListProps) {
   if (todos.length === 0) {
     return <p className="empty-state">No todos yet. Add one above!</p>
   }
@@ -15,7 +21,13 @@ export default function TodoList({ todos, onToggle, onDelete }: TodoListProps) {
   return (
     <ul className="todo-list">
       {todos.map((todo) => (
-        <TodoItem key={todo.id} todo={todo} onToggle={onToggle} onDelete={onDelete} />
+        <TodoItem
+          key={todo.id}
+          todo={todo}
+          onToggle={onToggle}
+          onDelete={onDelete}
+          onDueDateChange={onDueDateChange}
+        />
       ))}
     </ul>
   )

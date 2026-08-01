@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 
@@ -16,6 +16,14 @@ function getAddButton() {
 
 function getSearchInput() {
   return screen.getByPlaceholderText('Search todos...')
+}
+
+function getNewDueDateInput() {
+  return screen.getByLabelText('New todo due date')
+}
+
+function getChangeDueDateInput() {
+  return screen.getByLabelText('Change due date')
 }
 
 function getEmptyMessage() {
@@ -133,4 +141,41 @@ it('does not toggle dark mode when creating a todo', async () => {
 
   expect(document.documentElement.classList.contains('dark')).toBe(false)
   expect(getDarkModeToggle()).toBeDisabled()
+})
+
+it('adds a todo with a due date', async () => {
+  await userEvent.type(getInput(), 'Submit report')
+  fireEvent.change(getNewDueDateInput(), { target: { value: '2026-08-01' } })
+  await userEvent.click(getAddButton())
+
+  expect(screen.getByText('Submit report')).toBeInTheDocument()
+  expect(getChangeDueDateInput()).toHaveValue('2026-08-01')
+  expect(getNewDueDateInput()).toHaveValue('')
+})
+
+it('adds a todo without a due date', async () => {
+  await userEvent.type(getInput(), 'No date needed')
+  await userEvent.click(getAddButton())
+
+  expect(screen.getByText('No date needed')).toBeInTheDocument()
+  expect(getChangeDueDateInput()).toHaveValue('')
+})
+
+it('due dates can only be changed once', async () => {
+  await userEvent.type(getInput(), 'Plan party')
+  fireEvent.change(getNewDueDateInput(), { target: { value: '2026-08-10' } })
+  await userEvent.click(getAddButton())
+
+  const dueDateInput = getChangeDueDateInput()
+  expect(dueDateInput).not.toBeDisabled()
+
+  fireEvent.change(dueDateInput, { target: { value: '2026-08-15' } })
+
+  expect(getChangeDueDateInput()).toHaveValue('2026-08-15')
+  expect(getChangeDueDateInput()).toBeDisabled()
+
+  fireEvent.change(getChangeDueDateInput(), { target: { value: '2026-08-20' } })
+
+  expect(getChangeDueDateInput()).toHaveValue('2026-08-15')
+  expect(getChangeDueDateInput()).toBeDisabled()
 })

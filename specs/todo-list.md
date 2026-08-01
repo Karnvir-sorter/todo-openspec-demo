@@ -13,6 +13,7 @@ Requirements
 New Feature
 - Search todos
 - Dark Mode
+- Due Dates
 
 Acceptance Criteria
 
@@ -23,9 +24,12 @@ Acceptance Criteria
 - Clicking Delete removes item
 - Typing filters todos.
 - Switch between Light mode and dark mode
+- Change Due dates if user wants to
 
 Tests
 
 - Empty todo cannot be added
 - Search is case insensitive.
-- The toggle between dark mode and night node should not work when user is creating a todo
+- The toggle between dark mode and night node should not work when 
+- Due dates can only be changed once
+user is creating a todo

@@ -38,10 +38,19 @@
   margin-bottom: 24px;
 }
 
-.todo-input input {
+.todo-input input[type='text'] {
   flex: 1;
   padding: 8px 12px;
   font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.todo-input input[type='date'] {
+  padding: 7px 8px;
+  font-size: 14px;
   border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--bg);
@@ -103,10 +112,32 @@
   border-bottom: none;
 }
 
+.todo-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .todo-text {
   flex: 1;
   cursor: pointer;
   color: var(--text-h);
+}
+
+.todo-due-date-input {
+  width: fit-content;
+  padding: 4px 6px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.todo-due-date-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .todo-item.completed .todo-text {
