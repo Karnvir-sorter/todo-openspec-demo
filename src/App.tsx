@@ -20,8 +20,11 @@ function App() {
     }
   }, [isDarkMode])
 
-  function addTodo(text: string) {
-    setTodos((prev) => [...prev, { id: nextId++, text, completed: false }])
+  function addTodo(text: string, dueDate: string | null) {
+    setTodos((prev) => [
+      ...prev,
+      { id: nextId++, text, completed: false, dueDate, dueDateLocked: false },
+    ])
   }
 
   function toggleTodo(id: number) {
@@ -32,6 +35,15 @@ function App() {
 
   function deleteTodo(id: number) {
     setTodos((prev) => prev.filter((t) => t.id !== id))
+  }
+
+  function changeDueDate(id: number, dueDate: string) {
+    setTodos((prev) =>
+      prev.map((t) => {
+        if (t.id !== id || t.dueDateLocked) return t
+        return { ...t, dueDate, dueDateLocked: true }
+      })
+    )
   }
 
   const isCreatingTodo = todoInputValue.trim() !== ''
@@ -63,7 +75,12 @@ function App() {
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
       />
-      <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} />
+      <TodoList
+        todos={filteredTodos}
+        onToggle={toggleTodo}
+        onDelete={deleteTodo}
+        onDueDateChange={changeDueDate}
+      />
     </div>
   )
 }
