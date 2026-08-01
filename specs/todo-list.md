@@ -30,6 +30,5 @@ Tests
 
 - Empty todo cannot be added
 - Search is case insensitive.
-- The toggle between dark mode and night node should not work when 
+- The toggle between dark mode and night node should not work when user is creating a todo 
 - Due dates can only be changed once
-user is creating a todo
